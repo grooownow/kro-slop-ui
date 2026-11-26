@@ -1,0 +1,4 @@
+skills/kro-slop-ui/history/
+__pycache__/
+*.pyc
+.DS_Store

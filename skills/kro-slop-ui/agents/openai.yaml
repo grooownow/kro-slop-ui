@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kro Slop UI"
+  short_description: "Score a UI for AI slop, templates and uniqueness"
+  default_prompt: "Use $kro-slop-ui to score this site or design for AI-default slop, template look, uniqueness and craft, with the evidence behind every point."

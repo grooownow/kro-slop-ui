@@ -1,0 +1,203 @@
+{
+  "_doc": "Maps impeccable detector 'slop' rule ids to kro-slop-ui pattern ids (references/patterns.md). weight = template points; family = ai | builder; wave = which AI-default era the tell belongs to. Rules with category 'quality' are not listed: they feed the craft score by severity. 'variants': if a snippet contains the key (case-insensitive), the finding is re-mapped to that pattern/weight (e.g. a tracked-caps eyebrow is a kicker A11, not a pill A01). Waves are set only on tells specific to one era; generic tells are 'any'.",
+  "slop": {
+    "hero-eyebrow-chip": {
+      "pattern": "A01",
+      "weight": 3,
+      "family": "ai",
+      "wave": "any",
+      "variants": {
+        "tracked-caps": {
+          "pattern": "A11",
+          "weight": 2
+        }
+      }
+    },
+    "gradient-text": {
+      "pattern": "A02",
+      "weight": 3,
+      "family": "ai",
+      "wave": "indigo"
+    },
+    "ai-color-palette": {
+      "pattern": "A03",
+      "weight": 3,
+      "family": "ai",
+      "wave": "indigo"
+    },
+    "dark-glow": {
+      "pattern": "A04",
+      "weight": 2,
+      "family": "ai",
+      "wave": "dark-neon"
+    },
+    "radial-halo": {
+      "pattern": "A04",
+      "weight": 2,
+      "family": "ai",
+      "wave": "dark-neon"
+    },
+    "radial-spotlight-glow": {
+      "pattern": "A04",
+      "weight": 2,
+      "family": "ai",
+      "wave": "dark-neon"
+    },
+    "icon-tile-stack": {
+      "pattern": "A06",
+      "weight": 3,
+      "family": "ai",
+      "wave": "any"
+    },
+    "numbered-section-labels": {
+      "pattern": "A09",
+      "weight": 2,
+      "family": "ai",
+      "wave": "editorial"
+    },
+    "kicker-above-heading": {
+      "pattern": "A11",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "side-tab": {
+      "pattern": "A12",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "border-accent-on-rounded": {
+      "pattern": "A12",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "nested-cards": {
+      "pattern": "A13",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "gpt-thin-border-wide-shadow": {
+      "pattern": "A15",
+      "weight": 2,
+      "family": "ai",
+      "wave": "codex"
+    },
+    "codex-grid-background": {
+      "pattern": "A16",
+      "weight": 2,
+      "family": "ai",
+      "wave": "codex"
+    },
+    "repeating-stripes-gradient": {
+      "pattern": "A16",
+      "weight": 1,
+      "family": "ai",
+      "wave": "codex"
+    },
+    "overused-font": {
+      "pattern": "A17",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "cream-palette": {
+      "pattern": "A18",
+      "weight": 2,
+      "family": "ai",
+      "wave": "editorial"
+    },
+    "italic-serif-display": {
+      "pattern": "A18",
+      "weight": 2,
+      "family": "ai",
+      "wave": "editorial"
+    },
+    "oversized-h1": {
+      "pattern": "A19",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "extreme-negative-tracking": {
+      "pattern": "A19",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "flat-type-hierarchy": {
+      "pattern": "A20",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "monotonous-spacing": {
+      "pattern": "A20",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "pulsing-dot": {
+      "pattern": "A21",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "blinking-cursor": {
+      "pattern": "A21",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "bounce-easing": {
+      "pattern": "A21",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "marquee": {
+      "pattern": "A21",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    },
+    "shape-assembled-illustration": {
+      "pattern": "A22",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "marketing-buzzword": {
+      "pattern": "C01",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "aphoristic-cadence": {
+      "pattern": "C02",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "theater-slop-phrase": {
+      "pattern": "C03",
+      "weight": 2,
+      "family": "ai",
+      "wave": "any"
+    },
+    "em-dash-overuse": {
+      "pattern": "C04",
+      "weight": 1,
+      "family": "ai",
+      "wave": "any"
+    }
+  },
+  "quality_penalty": {
+    "warning": 6,
+    "advisory": 2,
+    "error": 8,
+    "_cap": 40
+  }
+}
