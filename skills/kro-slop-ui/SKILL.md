@@ -19,7 +19,7 @@ Reply and write the report in the user's language. The templates below are in Ru
 ## Runner notes (Claude Code and Codex)
 
 - `<skill-dir>` = the folder holding this file: `~/.claude/skills/kro-slop-ui` (Claude Code) or `~/.codex/skills/kro-slop-ui` (Codex) — the same folder via a link. Substitute the absolute path in every command; shell variables do not survive between calls.
-- Reports go to `<skill-dir>/history/<date-time>-<slug>/`. If that is not writable (Codex sandbox), the scripts fall back to `$TMPDIR/kro-slop-ui-history/`; `KRO_SLOP_UI_HISTORY` overrides both. The scan prints the run dir it used — use that.
+- Reports go to `<skill-dir>/history/<date-time>-<slug>/`. If that is not writable (Codex sandbox), the scripts fall back to a private per-user `$TMPDIR/kro-slop-ui-history-<uid>/`; `KRO_SLOP_UI_HISTORY` overrides both. The scan prints the run dir it used — use that.
 - The scan opens a headless browser and the network (impeccable `shot`/`detect`). In a sandboxed runner, request permission for that command rather than skipping it; if it is refused, continue visual-only and say so.
 - "Look at a screenshot" = open the PNG with your image-viewing tool (Read in Claude Code, view_image in Codex).
 - Pencil tools are the Pencil MCP server's `get_app_state`, `execute`, `read_skill` (named `mcp__pencil__*` in Claude Code).

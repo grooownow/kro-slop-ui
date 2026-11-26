@@ -22,14 +22,27 @@ import tempfile
 RUN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-")
 
 
+def _private_tmp_dir() -> Path:
+    """Per-user temp fallback: uid in the name, mode 0700, must be a real dir we own."""
+    d = Path(tempfile.gettempdir()) / f"kro-slop-ui-history-{os.getuid()}"
+    d.mkdir(mode=0o700, exist_ok=True)
+    st = d.lstat()
+    import stat
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid():
+        raise OSError(f"unsafe temp history dir: {d}")
+    if stat.S_IMODE(st.st_mode) & 0o077:
+        os.chmod(d, 0o700)
+    return d
+
+
 def _history_dir() -> Path:
-    """KRO_SLOP_UI_HISTORY > <skill>/history > $TMPDIR/kro-slop-ui-history (sandboxed runners)."""
+    """KRO_SLOP_UI_HISTORY > <skill>/history > per-user temp dir (sandboxed runners)."""
     env = os.environ.get("KRO_SLOP_UI_HISTORY")
     candidates = [Path(env).expanduser()] if env else []
-    candidates += [Path(__file__).resolve().parent.parent / "history",
-                   Path(tempfile.gettempdir()) / "kro-slop-ui-history"]
+    candidates += [Path(__file__).resolve().parent.parent / "history", None]
     for c in candidates:
         try:
+            c = c if c is not None else _private_tmp_dir()
             c.mkdir(parents=True, exist_ok=True)
             probe = c / ".write-probe"
             probe.write_text("")

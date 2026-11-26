@@ -144,9 +144,30 @@ def stylesheet_fonts(html, base, limit=4):
     return found
 
 
+ALLOWED_SCHEMES = ("http", "https")
+
+
+class _HttpOnlyRedirects(urllib.request.HTTPRedirectHandler):
+    """Follow redirects only to http(s): never to file:, ftp: or other schemes."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        from urllib.parse import urlparse
+        if urlparse(newurl).scheme.lower() not in ALLOWED_SCHEMES:
+            raise urllib.error.HTTPError(newurl, code, f"refusing redirect to {newurl}", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_HttpOnlyRedirects)
+
+
 def fetch(url):
+    """GET an http(s) URL. Other schemes (file:, ftp:, data:) are refused.
+    localhost is allowed on purpose: scoring a local dev server is a supported input."""
+    from urllib.parse import urlparse
+    if urlparse(url).scheme.lower() not in ALLOWED_SCHEMES:
+        raise ValueError(f"only http(s) URLs are supported, got: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ru,en;q=0.8"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with _OPENER.open(req, timeout=25) as r:
         raw = r.read(4_000_000)
         enc = r.headers.get_content_charset() or "utf-8"
         return raw.decode(enc, errors="replace"), r.geturl()
