@@ -4,7 +4,9 @@ Every tell has an ID, a weight (template points: 3 strong, 2 medium, 1 weak) and
 
 Weights reflect how specific the tell is to AI defaults, not how ugly it is. Prevalence figures: Adrian Krebs, 500 Show HN sites, 2026 (via GIGAZINE).
 
-Contents: A — AI-default family · C — copy · I — imagery · T — builder/theme template family · Q — craft problems · Waves
+Contents: A — AI-default family · D — app and dashboard UI · C — copy · I — imagery · T — builder/theme template family · Q — craft problems · Waves
+
+Every ID has a matching fix direction in fixes.md.
 
 ## A — AI-default family (visual)
 
@@ -41,6 +43,28 @@ Contents: A — AI-default family · C — copy · I — imagery · T — builde
 | A29 | Floating info/stat card overlapping the hero image (price, "Example", metric) | 1 | — | own observation; count only when the card's content is decorative or generic |
 | A30 | Same content shown twice under different headings (services ↔ "why us" / "how we protect") | 1 | — | filler sections; counts as C08 if it is copy-level |
 | A31 | Every section headline two-tone: plain start + accent-colored tail ("Work you can *inspect.*") | 1 | — | own observation; once in the hero is a choice, on every section it is a formula |
+
+## D — App and dashboard UI
+
+Tells specific to product interfaces (dashboards, admin, app screens), where the A family under-detects. Adapted from the signs list of [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), regrouped and weighted for scoring.
+
+| ID | Tell | W | det |
+|---|---|---|---|
+| D01 | Emoji as nav icons, status or label decoration (🏠 📥 🚀 💰 ⚠️) | 2 | — |
+| D02 | Glowing pills for counts, plans, shortcuts or status; `PRO` / `New ✨` / `Beta 🚀` badges everywhere | 2 | — |
+| D03 | A sparkline or mini-bar chart on every stat card | 2 | — |
+| D04 | Rainbow, glowing or pill-shaped chart bars; every series in a shade of the accent so nothing leads | 2 | — |
+| D05 | Equal cards side by side, each with the same chart or layout | 2 | — |
+| D06 | Mixed number formats on one screen (`$48,210` next to `$124,860.40`, `07`), no tabular figures | 1 | — |
+| D07 | Greeting headline instead of a title («Welcome back, Damir! 👋») | 2 | — |
+| D08 | Exclamation marks and changes without a reference («+12%!!», «3 less!!») | 2 | — |
+| D09 | Arbitrary spacing values (`mt-[13px]`, `h-[31px]`), rows of one list with different heights or paddings | 1 | — |
+| D10 | Headings at weight 800–900; many sizes and weights on one screen | 1 | flat-type-hierarchy (partly) |
+| D11 | ✨ sparkle next to anything AI; stock robots, glowing brains, circuit lines as AI imagery | 2 | — |
+| D12 | Logo as a gradient tile with a sparkle, a glossy orb or a glowing dot | 2 | — |
+| D13 | Text, fake buttons or a fake logo baked into an image | 1 | — |
+| D14 | `transition-all` + `hover:scale` on every card and button; animating width/height/top/left | 1 | — |
+| D15 | Wordy placeholders («Search anything…»), trailing periods on buttons and labels | 1 | — |
 
 ## C — Copy
 

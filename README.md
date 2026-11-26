@@ -17,6 +17,8 @@ Verdicts: AI slop · Builder/theme template · Authored design · Weak authored 
 
 Every report has a criteria table (what was found, where, and who found it: the visual review, the detector, or the code), a craft table, provenance (stack, builder or AI-tool traces — reported, never scored), the top fixes, and the method and its limits.
 
+The report ends with **technical recommendations**: a prioritized list of what to change and where, one line per finding. They are directions for your own agent or developer to check against your design system — the skill never edits the site.
+
 ## How it works
 
 1. **Collect.** Screenshots at desktop and phone width, an automated anti-pattern detector, and a fingerprint of the served HTML (stack, fonts, copy flags).
@@ -24,7 +26,7 @@ Every report has a criteria table (what was found, where, and who found it: the 
 3. **Score.** Each element counts once; weights reflect how specific a tell is to AI defaults, not how ugly it is. Nothing is called slop on a single tell — only accumulation matters.
 4. **Report.** A Markdown report in the user's language.
 
-The catalog tracks style "waves": the indigo/purple-gradient default, dark neon, the newer "editorial" wave (cream background, italic serif display) that models drift to when told not to use Inter, and Codex-style grid backgrounds.
+The catalog covers landing pages and, separately, app and dashboard UI. It tracks style "waves": the indigo/purple-gradient default, dark neon, the newer "editorial" wave (cream background, italic serif display) that models drift to when told not to use Inter, and Codex-style grid backgrounds.
 
 ## Inputs
 
@@ -63,14 +65,16 @@ Reports are written to `skills/kro-slop-ui/history/<date>-<site>/` (ignored by g
 
 ## Sources
 
-The catalog combines public observations: Anthropic's write-up on "distributional convergence" in frontend design, Adrian Krebs's count of 15 patterns across 500 Show HN sites, the pixelslop pattern catalog, the impeccable detector's rule set, and design commentary from Skillbox, Built In, UX Collective and others — plus calibration on real sites. Treat scores as expert judgement backed by evidence, not as proof of how a site was made.
+The catalog combines public observations: Anthropic's write-up on "distributional convergence" in frontend design, Adrian Krebs's count of 15 patterns across 500 Show HN sites, the pixelslop pattern catalog, the impeccable detector's rule set, the signs list of [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, and design commentary from Skillbox, Built In, UX Collective and others — plus calibration on real sites. Treat scores as expert judgement backed by evidence, not as proof of how a site was made.
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE). Free for personal, research, educational and other noncommercial use; commercial use is not permitted.
 
+The app and dashboard tells (D family) and part of the fix directions are adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); they were rephrased, regrouped into this catalog's IDs and given scoring weights.
+
 ---
 
 ### По-русски
 
-Скилл для Claude Code и Codex: оценивает, насколько сайт или макет похож на «нейрослоп» (дефолты ИИ-генераторов), на шаблон конструктора или на авторский дизайн. Даёт четыре оценки (нейрослоп и шаблонность — чем меньше, тем лучше; уникальность и ремесло — чем больше, тем лучше), вердикт и таблицу признаков: что найдено, где и кем. Отчёт пишется на языке пользователя. Нужен установленный скилл impeccable. Лицензия некоммерческая.
+Скилл для Claude Code и Codex: оценивает, насколько сайт или макет похож на «нейрослоп» (дефолты ИИ-генераторов), на шаблон конструктора или на авторский дизайн. Даёт четыре оценки (нейрослоп и шаблонность — чем меньше, тем лучше; уникальность и ремесло — чем больше, тем лучше), вердикт и таблицу признаков: что найдено, где и кем. В конце — список технических рекомендаций для вашего агента или разработчика; сам скилл сайт не правит. Отчёт пишется на языке пользователя. Нужен установленный скилл impeccable. Лицензия некоммерческая.

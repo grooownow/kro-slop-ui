@@ -1,6 +1,6 @@
 ---
 name: kro-slop-ui
-description: Score how much a UI is AI-generated "slop" (Claude Code / Codex / Lovable / v0 defaults), a builder/theme template, or a unique authored design — with four 0–100 scores (Нейрослоп, Шаблонность, Уникальность, Ремесло), a verdict, and a table of the criteria and evidence behind every point. Input is a website URL (public or localhost), a Pencil .pen design frame, or a screenshot. Use when the user asks «это нейрослоп?», «проверь сайт/макет на шаблонность», «насколько уникальный дизайн», «оцени дизайн на ИИ-шаблонность», "slop check", "does this look AI-generated", or invokes /kro-slop-ui (Claude Code) or $kro-slop-ui (Codex). Not for fixing or redesigning UI (use impeccable for that).
+description: Score how much a UI is AI-generated "slop" (Claude Code / Codex / Lovable / v0 defaults), a builder/theme template, or a unique authored design — with four 0–100 scores (Нейрослоп, Шаблонность, Уникальность, Ремесло), a verdict, and a table of the criteria and evidence behind every point. Input is a website URL (public or localhost), a Pencil .pen design frame, or a screenshot. Use when the user asks «это нейрослоп?», «проверь сайт/макет на шаблонность», «насколько уникальный дизайн», «оцени дизайн на ИИ-шаблонность», "slop check", "does this look AI-generated", or invokes /kro-slop-ui (Claude Code) or $kro-slop-ui (Codex). Diagnoses only: it ends with a list of technical recommendations for the user's own agent or developer and never edits the target.
 ---
 
 # kro-slop-ui
@@ -14,6 +14,7 @@ Reply and write the report in the user's language. The templates below are in Ru
 - [references/patterns.md](references/patterns.md) — the catalog: pattern IDs, weights, detector rule mapping, waves. Read before the visual review.
 - [references/scoring.md](references/scoring.md) — formulas, uniqueness rubric, verdict rules. Read before scoring.
 - [references/mechanisms.md](references/mechanisms.md) — why AI UI converges, slop vs template vs weak authored, false positives, confidence. Read before writing the verdict.
+- [references/fixes.md](references/fixes.md) — a fix direction for every pattern ID. Read before writing «Технические рекомендации».
 - [references/pencil.md](references/pencil.md) — the read-only Pencil path. Read only for .pen input.
 
 ## Runner notes (Claude Code and Codex)
@@ -103,6 +104,13 @@ Keeps the newest 30 runs and nothing older than 90 days. If a run taught somethi
 <what ran (viewports, detector, fingerprint, Pencil frames), what failed or was skipped, confidence and why>
 
 ![desktop](shots/1280x800.png) ![mobile](shots/390x844.png)
+
+## Технические рекомендации
+> Это список направлений, а не готовых решений. Его проверяет агент или разработчик, который знает дизайн-систему проекта: что применить, как и применять ли вообще. Автоматически ничего не правится.
+
+| # | Что изменить | Где | Признак | Приоритет |
+|---|---|---|---|---|
+<one row per scored pattern and kept craft finding, from fixes.md: the direction applied to this site's element (selector, block, page, measured value). Priority: P1 = carries the verdict or breaks use (contrast, mobile), P2 = visible template tell, P3 = polish. Order P1 → P3. «keep if intentional» where it may be a brand decision.>
 ```
 
 ## Chat reply
@@ -114,4 +122,4 @@ Short, in the user's language: verdict + the four scores on one line, confidence
 - Never call a site slop from a single tell or from the stack alone (Tailwind/shadcn/Next are neutral). Provenance is reported, not scored.
 - Do not open the target's forms, log in, or click anything beyond what scrolling/screenshots need.
 - Pencil input is strictly read-only (see pencil.md).
-- If the user asks to fix what was found, that is a separate task: hand over the report's «Как уйти от шаблона» section and suggest impeccable.
+- Never edit the target, even when asked to «fix» from inside this skill: the output is the «Технические рекомендации» list. Applying it is a separate task for the user's own agent, which must reconcile each item with the project's design system and decisions.

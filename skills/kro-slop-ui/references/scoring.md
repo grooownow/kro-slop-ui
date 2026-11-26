@@ -6,7 +6,7 @@ Four scores, 0–100, plus a verdict and a confidence level. Every number must t
 
 Go through patterns.md. For each pattern ID you saw (visual review) or the detector reported (`summary.json → detector.slop`), take the **max** of your weight and the detector's points — never add both. Split the sum by family:
 
-- `ai_points` — A, C, I families
+- `ai_points` — A, D, C, I families
 - `builder_points` — T family
 
 Cap any single ID at its weight, however many times it appears.
@@ -66,3 +66,4 @@ Append one line per run that taught something (site, scores, what was adjusted).
 - 2026-11-26 a real-estate landing for foreign buyers — ai_points 13 → 39; Уникальность 59; Ремесло 84 → Добротный стандарт · заметный ИИ-почерк (editorial). Led to: element-level dedupe (detector's hero-eyebrow-chip on a tracked-caps line = A11), generic tells no longer tagged «indigo», the AI-handwriting qualifier, A29/A30. Detector found 3 of 8 scored tells.
 - 2026-11-26 a one-person studio site with a WebGL mascot — home: ai_points 7 → 21, Уникальность 69, Ремесло 80 → Авторский дизайн; a service page: 9 → 27, 48, 86 → Добротный стандарт. Full-page captures blanked scroll-reveal blocks on mobile — verified in a browser, no penalty (rule added to SKILL.md step 2). Added A31 (two-tone headline formula). Inner pages of a distinctive site can drop to template level: check one money page, not only the home.
 - 2026-11-26 evkeor-research-report.smallcustard16.chatgpt.site — 15/15/62/86, Добротный стандарт. Read/report UI: repeated disclosures are not feature-card grids; plain blue does not establish A03; wp-content in an external PDF citation is not site provenance.
+- 2026-11-26 Behance case study (fashion e-commerce app, 16 slides) — whole case 60/60/37/64 → Нейрослоп; app screens alone 12/12/37/86 → Добротный стандарт. Portfolio cases need two layers scored apart: AI-written case copy + stats strip + AI personas carried 16 of 20 points. Behance blocks curl (JS challenge): find image URLs in a real browser, download from the CDN, screenshot route.
