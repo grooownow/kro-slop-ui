@@ -83,9 +83,9 @@ Keeps the newest 30 runs and nothing older than 90 days. If a run taught somethi
 <3–5 sentences: what this is, the strongest evidence, what would change the verdict.>
 
 ## Критерии шаблонности
-| ID | Признак | Где найдено | Кто нашёл | Баллы |
-|---|---|---|---|---|
-<one row per pattern ID that scored; Кто нашёл = я / детектор / оба / код>
+| ID | Признак | Где найдено | Баллы |
+|---|---|---|---|
+<one row per pattern ID that scored. Who found it (eye, detector, code) stays in visual.md/summary.json, not in the report>
 **Итого:** ИИ-семейство N, конструктор N → Нейрослоп N×3, Шаблонность N×3.
 
 ## Уникальность

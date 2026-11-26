@@ -15,7 +15,7 @@ Four scores from 0 to 100, a verdict and a confidence level:
 
 Verdicts: AI slop · Builder/theme template · Authored design · Weak authored · Solid standard · Templated mix, plus a "noticeable AI handwriting" note when a polished site is built on a recognizable AI style wave.
 
-Every report has a criteria table (what was found, where, and who found it: the visual review, the detector, or the code), a craft table, provenance (stack, builder or AI-tool traces — reported, never scored), the top fixes, and the method and its limits.
+Every report has a criteria table (what was found and where), a craft table, provenance (stack, builder or AI-tool traces — reported, never scored), the top fixes, and the method and its limits.
 
 The report ends with **technical recommendations**: a prioritized list of what to change and where, one line per finding. They are directions for your own agent or developer to check against your design system — the skill never edits the site.
 
