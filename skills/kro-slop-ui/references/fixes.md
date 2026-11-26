@@ -80,6 +80,12 @@ Fix directions for the D family and several A/C/I items are adapted from the sig
 | C08 | Subtitle adds information instead of restating the title |
 | C09 | Remove leftovers; real links; current year |
 | C10 | Add specifics: clients, prices, limits, numbers, names |
+| C11 | Vary the blocks by what each one has to say: different length, one concrete detail per card (a number, a case, a limit), drop cards that only restate the others |
+| C12 | Cut the stock phrase and say the fact it stands in for (who, what, how long, for how much) |
+| C13 | Statement headings that carry the answer («Ремонт за 14 дней с фиксированной сметой») instead of a question |
+| C14 | Keep one adjective and prove it (a measurement, a guarantee, a comparison) |
+| C15 | Replace the slogan with the concrete before/after it implies |
+| C16 | Real reviews with name, role and a specific detail; varied length; link to the source (Google, Яндекс Карты, 2ГИС) where possible |
 
 ## I — Imagery
 

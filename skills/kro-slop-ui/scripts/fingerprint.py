@@ -53,9 +53,8 @@ DEFAULT_TW_COLORS = re.compile(r"\b(from|to|via|bg|text|border|ring)-(indigo|vio
 PLACEHOLDER_PEOPLE = re.compile(r"\b(John Doe|Jane Doe|Jane Smith|Sarah Johnson|Sarah Chen|Michael Chen|Alex Johnson|Emily Davis|David Kim|Acme( Inc| Corp)?|Globex|Initech|TechCorp|Umbrella Corp)\b")
 PLACEHOLDERS = re.compile(r"(Lorem ipsum|Coming soon|\[Insert|\[Your |Your Company|Company Name|example\.com)", re.I)
 STATS = re.compile(r"(\b\d{1,3}(?:[,. ]\d{3})+\+|\b\d+(?:\.\d+)?[kKMм]\+|\b\d{2,3}(?:\.\d)?%|99\.9+%|\b24/7\b|\b10x\b)")
-BUZZ_EN = re.compile(r"\b(seamless(ly)?|supercharge|unlock|empower|streamline|cutting-edge|next-gen(eration)?|revolutioni[sz]e|game-?changer|effortless(ly)?|all-in-one|blazing(ly)? fast|leverage|elevate|reimagine|transform your|built for the future|at scale)\b", re.I)
-BUZZ_RU = re.compile(r"(раскро\w+ потенциал|на новый уровень|всё в одном|все в одном|бесшовн\w+|революционн\w+|инновационн\w+|эффективн\w+ решени\w+|под ключ|без лишних усилий|прокача\w+)", re.I)
-THEATER = re.compile(r"(not just an? [\w-]+[,—–-]+ it'?s|isn'?t just|не просто [\w-]+\s*[—–-]+\s*(это|а)|это не просто)", re.I)
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from copy_rules import BUZZ_EN, BUZZ_RU, THEATER  # noqa: E402
 
 
 class Extract(HTMLParser):

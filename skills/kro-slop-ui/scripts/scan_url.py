@@ -8,6 +8,7 @@ Writes into the run dir:
   shots-full/...                           (full-page captures)
   detect-1280.json, detect-390.json        (impeccable detect)
   fingerprint.json                         (served-HTML stack/provenance/copy)
+  rendered.html, copy.md, copy.json        (copy_scan.py: rendered text + copy hints)
 Prints only the run dir and what was collected, NOT the findings, so the
 visual review can happen before the detector output is read (summarize.py).
 """
@@ -82,6 +83,9 @@ def main():
 
     code, out, err = run([sys.executable, str(HERE / "fingerprint.py"), a.url, "--out", str(run_dir / "fingerprint.json")], timeout=60)
     status["steps"]["fingerprint"] = "ok" if code == 0 else f"failed ({code}): {(out or err).strip()[-300:]}"
+
+    code, out, err = run([sys.executable, str(HERE / "copy_scan.py"), str(run_dir), "--url", a.url], timeout=150)
+    status["steps"]["copy"] = out.strip()[-300:] if code == 0 else f"failed ({code}): {(err or out).strip()[-300:]}"
 
     (run_dir / "scan-status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2))
     print(json.dumps(status, ensure_ascii=False, indent=2))

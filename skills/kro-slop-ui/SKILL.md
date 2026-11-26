@@ -29,8 +29,8 @@ Reply and write the report in the user's language. The templates below are in Ru
 ## Route by input
 
 - **URL** (incl. `http://localhost:…`) → full path below. Confidence High.
-- **.pen file / "мой макет в Pencil"** → create a run (`history.py new <file-name>`), then follow pencil.md instead of steps 1 and 3; steps 2, 4–7 apply. Confidence Medium.
-- **Screenshot(s)** → `history.py new <name>`, copy the images into `<run>/shots/`, skip steps 1 and 3. Tell the user once that this is a visual-only, lower-confidence report (no detector, no mobile, no provenance). Confidence Low.
+- **.pen file / "мой макет в Pencil"** → create a run (`history.py new <file-name>`), then follow pencil.md instead of steps 1 and 3; steps 2, 4–7 apply. `copy.md` comes from the html-css export (pencil.md step 5). Confidence Medium.
+- **Screenshot(s)** → `history.py new <name>`, copy the images into `<run>/shots/`, skip steps 1 and 3. Tell the user once that this is a visual-only, lower-confidence report (no detector, no mobile, no provenance). Read the copy from the images for the C family. Confidence Low.
 
 ## Steps (URL)
 
@@ -38,9 +38,11 @@ Reply and write the report in the user's language. The templates below are in Ru
 ```bash
 python3 <skill-dir>/scripts/scan_url.py "<url>"
 ```
-Takes ~25 s. It creates the run dir and prints only what was collected — not the findings. If impeccable is missing or a step failed, continue with what exists and record it under «Метод и ограничения».
+Takes ~30 s. It creates the run dir and prints only what was collected — not the findings. Besides screenshots and the detector it renders the page in headless Chrome and writes `copy.md`, the page's visible text in reading order. If impeccable is missing or a step failed, continue with what exists and record it under «Метод и ограничения».
 
-**2. Visual review first — before reading any detector output.** The detector anchors judgment, so look with your own eyes first. Read patterns.md, then look at `shots/1280x800.png`, `shots/390x844.png` and the full-page captures in `shots-full/`. Write `<run>/visual.md`: pattern IDs you see (with where), Q-family craft problems, and U1–U5 scores with one-line reasons. Do not open `detect-*.json` or `summary.json` before this file exists.
+**2. Visual review first — before reading any detector output.** The detector anchors judgment, so look with your own eyes first. Read patterns.md, then look at `shots/1280x800.png`, `shots/390x844.png` and the full-page captures in `shots-full/`. Write `<run>/visual.md`: pattern IDs you see (with where), Q-family craft problems, and U1–U5 scores with one-line reasons. Do not open `detect-*.json`, `copy.json` or `summary.json` before this file exists.
+
+   **Read the copy, not only the pictures.** Read `copy.md` end to end (it is plain text, no verdicts) and add a «Тексты» part to visual.md with the C-family tells you find, quoting the phrase and naming the block. Look for: stock phrases (C12) and buzzwords (C01); the same paragraph skeleton repeated across cards or sections — equal length, same sentence count, same build, texts you could swap between cards without anyone noticing (C11); question headings (C13); adjective triplets (C14); «Меньше X — больше Y» slogans (C15); testimonials in one voice (C16); empty headlines and subtitles that restate them (C07, C08); no specifics anywhere (C10). If `copy.md` says there is almost no text, read the copy from the screenshots.
 
    Capture artifacts: full-page captures do not trigger scroll-reveal animations and keep overlays. Ignore cookie/consent banners and chat widgets. Before any Q penalty for a blank, faded or overlapping block, scroll it into view in a real browser (any browser tool) and look again; if you cannot, list it as unverified with no penalty.
 
@@ -48,9 +50,9 @@ Takes ~25 s. It creates the run dir and prints only what was collected — not t
 ```bash
 python3 <skill-dir>/scripts/summarize.py <run>
 ```
-Read `summary.json`: detector slop patterns with points and waves, quality findings with penalties, provenance (builder / AI-tool traces, host), stack, copy flags. If `thin_html` is true, the copy flags are empty because the page renders client-side: read copy from the screenshots instead.
+Read `summary.json`: detector slop patterns with points and waves, quality findings with penalties, provenance (builder / AI-tool traces, host), stack, copy flags, and `copy` — the copy-scan hints: `uniform_groups` (sibling blocks with word counts, their spread `body_words_cv`, sentence counts; `uniform` = near-identical build), `phrasebook`, `question_headings`, `adjective_triplets`, `antithesis`, `buzzwords`, `rhythm`. These are hints: confirm each against `copy.md` before scoring (patterns.md, notes under family C). `fingerprint.thin_html` true only means the served HTML is empty; `copy` comes from the rendered page and still has the text.
 
-**4. Merge and score** per scoring.md. Each element counts once: same ID from you and the detector → max weight; the same element under two different IDs → keep the accurate one. Note where the detector caught something you missed and where it is a false positive. The detector does not see repeated-card grids, numbered steps, centering, duplicated sections or text over photos — those come only from your pass.
+**4. Merge and score** per scoring.md. Each element counts once: same ID from you and the detector → max weight; the same element under two different IDs → keep the accurate one. Note where the detector caught something you missed and where it is a false positive. The detector does not see repeated-card grids, numbered steps, centering, duplicated sections or text over photos — those come only from your pass. Copy tells C11–C16 come from your reading of `copy.md`, helped by the copy-scan hints.
 
 **5. Verdict** per scoring.md §4, checked against mechanisms.md (false positives, mixed cases). Name the dominant wave if Нейрослоп ≥ 30.
 

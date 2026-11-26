@@ -80,6 +80,14 @@ Tells specific to product interfaces (dashboards, admin, app screens), where the
 | C08 | Subtitle restates the title | 1 | — |
 | C09 | Leftovers: Lorem ipsum, Coming soon, [Insert…], `href="#"`, last year's © | 2 | — (fingerprint) |
 | C10 | Nothing specific anywhere: no real clients, prices, limits, numbers, names | 2 | — |
+| C11 | Same paragraph skeleton in sibling blocks: cards/sections whose texts have near-equal length, the same sentence count and the same build (claim → benefit → reassurance), often the same first word | 2 | — (copy-scan `uniform_groups`) |
+| C12 | AI phrasebook: «в современном мире», «мы понимаем, как важно», «комплексный/индивидуальный подход», «играет ключевую роль», «погрузитесь в», «надёжный партнёр», «широкий спектр»; EN "in today's fast-paced world", delve, tailored, robust, unleash, "harness the power", "whether you're…", "look no further", "peace of mind" | 2 | — (copy-scan `phrasebook`) |
+| C13 | Question headings as section titles: «Почему выбирают нас?», «Готовы начать?», "Why choose us?", "Ready to get started?" | 1 | — (copy-scan `question_headings`) |
+| C14 | Praise-adjective triplets: «быстрый, надёжный и удобный», "fast, secure, and reliable" | 1 | — (copy-scan `adjective_triplets`) |
+| C15 | Antithesis slogans: «Меньше рутины — больше времени», "Less busywork, more building", «Не X, а Y» as a headline formula | 1 | — (copy-scan `antithesis`) |
+| C16 | Same-voice testimonials / FAQ: reviews of equal length and build, generic praise, no detail only a real customer would know | 2 | — (copy-scan groups help; the eye decides) |
+
+Copy is read from `copy.md` (rendered text, grouped by block; see SKILL.md step 2). Machine flags in `copy.json` are hints, not findings: a phrasebook hit inside a quoted review, a legal page or a list of real specs is not C12. Uniform blocks are C11 only when the texts are interchangeable — swap two cards' bodies and nothing breaks. Spec tables, pricing tiers, FAQ answers and product listings are uniform by nature. One element counts once: a buzzword inside a phrasebook sentence is C01 or C12, not both.
 
 ## I — Imagery
 

@@ -21,8 +21,8 @@ The report ends with **technical recommendations**: a prioritized list of what t
 
 ## How it works
 
-1. **Collect.** Screenshots at desktop and phone width, an automated anti-pattern detector, and a fingerprint of the served HTML (stack, fonts, copy flags).
-2. **Look first.** The agent reviews the screenshots against a catalog of about 50 tells *before* reading detector output, so the machine does not anchor the judgment. In calibration runs the detector found only about a third of the tells; repeated card grids, duplicated sections, numbered steps or text over photos are only visible to the eye.
+1. **Collect.** Screenshots at desktop and phone width, an automated anti-pattern detector, a fingerprint of the served HTML (stack, fonts), and the page's rendered text with copy hints: stock AI phrases, sibling cards written to the same template, question headings, adjective triplets, slogan antitheses.
+2. **Look and read first.** The agent reviews the screenshots and reads the page text against a catalog of about 50 tells *before* reading detector output, so the machine does not anchor the judgment. In calibration runs the detector found only about a third of the tells; repeated card grids, duplicated sections, numbered steps or text over photos are only visible to the eye.
 3. **Score.** Each element counts once; weights reflect how specific a tell is to AI defaults, not how ugly it is. Nothing is called slop on a single tell — only accumulation matters.
 4. **Report.** A Markdown report in the user's language, rendered to an interactive HTML page (tabs: overview with scores and screenshots, signs, uniqueness, craft, recommendations, method) and optionally a PDF via headless Chrome: `python3 skills/kro-slop-ui/scripts/render_html.py <run dir> --pdf`.
 
@@ -57,6 +57,7 @@ Then ask: `/kro-slop-ui https://example.com` in Claude Code, or `$kro-slop-ui ht
 
 ```text
 prefix_rule(pattern=["python3", "<HOME>/.codex/skills/kro-slop-ui/scripts/scan_url.py"], decision="allow")
+prefix_rule(pattern=["python3", "<HOME>/.codex/skills/kro-slop-ui/scripts/copy_scan.py"], decision="allow")
 ```
 
 ## Reports

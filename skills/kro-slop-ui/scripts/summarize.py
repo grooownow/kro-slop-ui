@@ -14,6 +14,8 @@ Output:
   detector.quality_penalty   (capped, see rules-map.json)
   waves              slop points per AI-default wave
   fingerprint        provenance / stack / copy highlights
+  copy               copy_scan.py hints (uniform sibling blocks, phrasebook, question
+                     headings, adjective triplets, antithesis, rhythm), if copy.json exists
 """
 import json
 import sys
@@ -102,6 +104,11 @@ def main():
             "ctas": copy.get("ctas"),
         },
     }
+    cp = load(run / "copy.json")
+    if cp:
+        summary["copy"] = {k: v for k, v in cp.items() if k != "headings"}
+        summary["copy"]["_note"] = ("hints for C01/C03/C11–C15, not findings: confirm each in copy.md and the "
+                                    "screenshots; quoted reviews, legal text, spec lists and UGC are not slop")
     out = json.dumps(summary, ensure_ascii=False, indent=2)
     (run / "summary.json").write_text(out)
     print(out)

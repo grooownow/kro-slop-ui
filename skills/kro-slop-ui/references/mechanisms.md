@@ -33,6 +33,7 @@ Mixed cases are common: AI-generated then hand-patched (clean defaults + a few c
 - The originals: Linear, Vercel, Stripe, Raycast and similar systems are where many patterns came from. Their sites are dense with specific product content and precise craft; judge specificity, not resemblance.
 - Developer tools, docs and dashboards legitimately look restrained and conventional (Operate/Read surfaces). Score specificity in details, not in spectacle.
 - A brief that explicitly asked for a trend (e.g. "editorial serif on cream") earns it — if the brief is known.
+- Copy that is uniform by nature: spec tables, pricing tiers, FAQ answers, legal text, product listings, UGC. Translated sites inherit a translator's cadence; a human copywriter can also write clichés — C11–C16 count only next to other tells.
 - Over-decoration to "not look AI" is also a failure of taste, but a different one: report it as craft/judgment, not as slop.
 
 ## Confidence

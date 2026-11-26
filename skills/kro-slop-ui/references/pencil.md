@@ -30,6 +30,12 @@ Pencil `.pen` files are encrypted: never read or grep them as files; use only th
    ```bash
    impeccable detect --json --no-config "file://<run dir>/export/screens.html" --viewport 390x844 > <run>/detect-390.json
    ```
+   Text for the copy review (C family) from the same export:
+   ```bash
+   python3 <skill-dir>/scripts/copy_scan.py <run> --url "file://<run dir>/export/screens.html"
+   ```
+   Writes `copy.md` and `copy.json` as for URLs. Read `copy.md` in the visual pass; if the export has no live text (text drawn as images), read it from the renders.
+
    Then `summarize.py <run>` works as for URLs. Ignore a file-mode scan (`detect export/screens.html` without `file://`): it reads CSS without rendering and over-reports padding/leading.
 6. Ремесло = kept detector quality rules + Q family from the renders. State that no live product, real copy or real states were checked.
 7. If the same design is implemented and served (localhost or deployed), suggest a URL run too.
