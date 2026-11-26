@@ -160,6 +160,7 @@ EXTRA_CSS = """
 .kro-shots figcaption{font-size:12px;color:var(--muted,#5b6472);margin-top:6px}
 .kro-panel-body p{margin:12px 0;line-height:1.7}.kro-panel-body code{font-size:.9em}
 .kro-total{margin-top:14px;font-size:14px}
+.kro-of{font-size:.45em;font-weight:400;color:var(--muted,#5b6472);margin-left:2px;letter-spacing:0}
 .ui-metric dd small{display:block;width:100%;font-size:12px;line-height:1.4;font-weight:400;color:var(--muted,#5b6472);letter-spacing:0;margin-top:4px}.ui-metric dd{flex-wrap:wrap}
 .kro-pdf{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:640px){.kro-shots{grid-template-columns:1fr}}
@@ -232,7 +233,9 @@ def build(run: Path, studio: Path | None) -> str:
     for label, key in METRICS:
         mid = f"score-help-ui-{key}"
         direction = "меньше — лучше" if key in ("slop", "template") else "больше — лучше"
-        metric_html += (f'<div class="ui-metric"><dt>{E(label)}</dt><dd><span>{E(vals.get(key, "—"))}</span>'
+        v = vals.get(key, "—")
+        shown = f'{E(v)}<span class="kro-of">/100</span>' if str(v).strip().isdigit() else E(v)
+        metric_html += (f'<div class="ui-metric"><dt>{E(label)}</dt><dd><span>{shown}</span>'
                         f'<button type="button" class="score-help" popovertarget="{mid}" aria-label="Как понимать оценку «{E(label)}»" aria-describedby="{mid}"><span aria-hidden="true">?</span></button>'
                         f'<span class="score-tooltip" id="{mid}" popover="auto" role="tooltip">{E(expl.get(key, DEFAULT_EXPL[key]))}</span><small>{direction}</small></dd></div>')
     meta = r["meta"]
