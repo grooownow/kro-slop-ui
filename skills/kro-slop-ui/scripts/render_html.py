@@ -259,7 +259,7 @@ def build(run: Path, studio: Path | None) -> str:
 
     overview = (f'<section class="ui-assessment" aria-label="Сводная оценка UI"><p class="ui-verdict">{inline(verdict)}</p>'
                 f'<p class="ui-confidence">Уверенность: {E(confidence.lower())} · Волна: {E(wave)}</p>'
-                f'<dl class="ui-metrics">{metric_html}</dl><p class="ui-score-note">{inline(r["how_to_read"])}</p></section>'
+                f'<dl class="ui-metrics">{metric_html}</dl></section>'
                 + blocks_html(shots))
     fixes_panel = ""
     if top_items:
