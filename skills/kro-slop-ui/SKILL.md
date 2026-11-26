@@ -86,7 +86,8 @@ Keeps the newest 30 runs and nothing older than 90 days. If a run taught somethi
 | ID | Признак | Где найдено | Баллы |
 |---|---|---|---|
 <one row per pattern ID that scored. Who found it (eye, detector, code) stays in visual.md/summary.json, not in the report>
-**Итого:** ИИ-семейство N, конструктор N → Нейрослоп N×3, Шаблонность N×3.
+**Итого:** N баллов шаблонности → Нейрослоп NN/100, Шаблонность NN/100.
+<the ai/builder split and the ×3 arithmetic stay in your working files, not in the report>
 
 ## Уникальность
 | | Критерий | Балл | Почему |
@@ -94,9 +95,10 @@ Keeps the newest 30 runs and nothing older than 90 days. If a run taught somethi
 <U1–U5>
 
 ## Ремесло
-| Проблема | Источник | Штраф |
-|---|---|---|
-<detector quality rules (kept) + Q rows; list dropped false positives separately with the reason>
+| Проблема | Штраф |
+|---|---|
+<detector quality rules (kept) + Q rows; penalty as −N. No source column, no dropped false positives, no capture notes — those stay in visual.md>
+**Итого:** NN/100.
 
 ## Происхождение и стек (в баллы не входит)
 <builder / AI-tool traces, host, stack, fonts — or "следов нет">
@@ -114,7 +116,7 @@ Keeps the newest 30 runs and nothing older than 90 days. If a run taught somethi
 
 | # | Что изменить | Где | Признак | Приоритет |
 |---|---|---|---|---|
-<one row per scored pattern and kept craft finding, from fixes.md: the direction applied to this site's element (selector, block, page, measured value). Priority: P1 = carries the verdict or breaks use (contrast, mobile), P2 = visible template tell, P3 = polish. Order P1 → P3. «keep if intentional» where it may be a brand decision.>
+<one row per scored pattern and kept craft finding, from fixes.md (Признак = the pattern ID, or the problem name for craft items, without «детектор»): the direction applied to this site's element (selector, block, page, measured value). Priority: P1 = carries the verdict or breaks use (contrast, mobile), P2 = visible template tell, P3 = polish. Order P1 → P3. «keep if intentional» where it may be a brand decision.>
 ```
 
 ## Chat reply

@@ -114,21 +114,46 @@ def parse_report(md: str) -> dict:
 
 # ---------- rendering ----------
 
-def table_html(header, rows, caption="", first_col_bold=False):
-    th = "".join(f'<th scope="col">{inline(c)}</th>' for c in header)
+NUM_COLS = {"Баллы", "Балл", "Штраф"}
+TIGHT_COLS = {"ID", "#", "Приоритет"}
+HIDDEN_COLS = {"Источник", "Кто нашёл"}  # internal provenance columns are never shown to readers
+PRIO = {"P1": ("critical", "P1 · сразу"), "P2": ("important", "P2 · затем"), "P3": ("check", "P3 · полировка")}
+
+
+def cell_html(h, c):
+    c = c.strip()
+    if h == "Штраф" and c.isdigit():
+        return f"−{c}"
+    if h == "Балл" and c.isdigit():
+        return f'{c}<span class="kro-of">/20</span>'
+    if h == "Приоритет" and c in PRIO:
+        k, label = PRIO[c]
+        return f'<span class="badge badge-{k}">{label}</span>'
+    if h == "Признак" and re.fullmatch(r"[^()]+\(детектор\)", c):
+        c = c.replace("(детектор)", "").strip()
+    return inline(c)
+
+
+def table_html(header, rows, caption="", first_col_bold=False, card=False):
+    keep = [j for j, h in enumerate(header) if h not in HIDDEN_COLS]
+    header = [header[j] for j in keep]
+    rows = [[r[j] if j < len(r) else "" for j in keep] for r in rows]
+    cls = ["kro-num" if h in NUM_COLS else ("kro-tight" if h in TIGHT_COLS else "") for h in header]
+    th = "".join(f'<th scope="col" class="{c}">{inline(h)}</th>' for h, c in zip(header, cls))
     body = ""
     for r in rows:
-        tds = "".join(f"<td>{'<strong>' if (first_col_bold and j == 0) else ''}{inline(c)}{'</strong>' if (first_col_bold and j == 0) else ''}</td>" for j, c in enumerate(r))
+        tds = "".join(f'<td class="{cls[j] if j < len(cls) else ""}" data-label="{E(header[j]) if j < len(header) else ""}">{cell_html(header[j] if j < len(header) else "", c)}</td>' for j, c in enumerate(r))
         body += f"<tr>{tds}</tr>"
     cap = f"<caption>{E(caption)}</caption>" if caption else ""
-    return f'<div class="table-scroll" role="region" aria-label="{E(caption or "Таблица")}" tabindex="0"><table>{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    t = f'<div class="table-scroll" role="region" aria-label="{E(caption or "Таблица")}" tabindex="0"><table>{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="kro-card">{t}</div>' if card else t
 
 
 def blocks_html(blocks, skip_images=False):
     out = []
     for b in blocks:
         if b[0] == "table":
-            out.append(table_html(b[1], b[2]))
+            out.append(table_html(b[1], b[2], card=True))
         elif b[0] == "quote":
             out.append(f'<p class="kro-note">{inline(b[1])}</p>')
         elif b[0] == "list":
@@ -136,8 +161,18 @@ def blocks_html(blocks, skip_images=False):
         elif b[0] == "img" and not skip_images:
             out.append('<div class="kro-shots">' + "".join(f'<figure><img src="{E(src)}" alt="{E(alt)}" loading="lazy"><figcaption>{E(alt)}</figcaption></figure>' for alt, src in b[1]) + "</div>")
         elif b[0] == "p":
-            out.append(f"<p>{inline(b[1])}</p>")
+            out.append(f"<p>{inline(reader_text(b[1]))}</p>")
     return "".join(out)
+
+
+def reader_text(t):
+    """Strip scoring arithmetic and capture-process notes that matter only to the agent."""
+    t = re.sub(r"Итого\s*:?\s*100\s*[−-]\s*[\d\s+−-]+=\s*(\d+)\.?", r"**Итого:** \1/100.", t)
+    t = re.sub(r"(\*\*Итого:\*\*)\s*ИИ-семейство\s*(\d+),\s*конструктор\s*(\d+)\s*→\s*Нейрослоп[^,]*?=\s*(\d+),\s*Шаблонность\s*(\d+)\.?",
+               lambda m: f"{m.group(1)} {int(m.group(2)) + int(m.group(3))} баллов шаблонности → Нейрослоп {m.group(4)}/100, Шаблонность {m.group(5)}/100.", t)
+    t = re.sub(r"\s*(Пустых блоков на снимках нет|Проверено и не оштрафовано)[^.]*\.", "", t)
+    t = re.sub(r"\s*Отброшенных ложных срабатываний нет\.", "", t)
+    return t.strip()
 
 
 def count_rows(blocks):
@@ -158,13 +193,22 @@ EXTRA_CSS = """
 .kro-shots{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:22px;align-items:start}
 .kro-shots figure{margin:0}.kro-shots img{width:100%;height:auto;border:1px solid var(--line,#d8dce3);border-radius:8px}
 .kro-shots figcaption{font-size:12px;color:var(--muted,#5b6472);margin-top:6px}
-.kro-panel-body p{margin:12px 0;line-height:1.7}.kro-panel-body code{font-size:.9em}
+.kro-panel-body>p{margin:14px 0 0;font-size:15px;line-height:1.75;max-width:80ch}.kro-panel-body code{font-size:.9em}.kro-panel-body>h3{font-size:17px;font-weight:600;margin:28px 0 0}
+.kro-card{background:var(--white,#fff);border:1px solid var(--line,#d8dce3);border-radius:var(--radius,14px);overflow:hidden;margin-top:4px}.kro-card .table-scroll{margin-top:0}
+.kro-card th:first-child,.kro-card td:first-child{padding-left:20px}.kro-card th:last-child,.kro-card td:last-child{padding-right:20px}.kro-card tbody tr:last-child td{border-bottom:0}
+.table-scroll .kro-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.table-scroll .kro-tight{white-space:nowrap}
+.finding-body .table-scroll{margin-top:0}.finding-body .table-scroll tbody tr:last-child td{border-bottom:0}.table-scroll .kro-of{font-size:.85em}.finding-body .kro-list{max-width:90ch}
 .kro-total{margin-top:14px;font-size:14px}
 .kro-of{font-size:.45em;font-weight:400;color:var(--muted,#5b6472);margin-left:2px;letter-spacing:0}
 .ui-metric dd small{display:block;width:100%;font-size:12px;line-height:1.4;font-weight:400;color:var(--muted,#5b6472);letter-spacing:0;margin-top:4px}.ui-metric dd{flex-wrap:wrap}
 .kro-pdf{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:640px){.kro-shots{grid-template-columns:1fr}}
-@media print{.kro-pdf{display:none}.kro-shots{grid-template-columns:3fr 1fr}.panel-heading,h2,h3{break-after:avoid}.table-scroll tr,.kro-shots figure{break-inside:avoid}}
+@media(max-width:640px){.kro-shots{grid-template-columns:1fr}
+.kro-card .table-scroll,.finding-body .table-scroll{overflow:visible}.table-scroll table,.table-scroll tbody,.table-scroll tr,.table-scroll td{display:block;width:100%}
+.table-scroll thead{display:none}.table-scroll tr{padding:12px 16px;border-bottom:1px solid var(--line,#d8dce3)}.table-scroll tbody tr:last-child{border-bottom:0}
+.table-scroll td,.kro-card td:first-child,.kro-card td:last-child{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:3px 0;border:0;text-align:left}
+.table-scroll td::before{content:attr(data-label);color:var(--muted,#5b6472);font-size:13px}.table-scroll td[data-label=""]::before{content:""}
+.table-scroll .kro-num{text-align:left}}
+@media print{[role=tabpanel]{margin-top:36px}[role=tabpanel]:first-of-type{margin-top:0}.finding{break-inside:auto!important}.kro-card,.finding-body .table-scroll{break-inside:auto}.kro-pdf{display:none}.kro-shots{grid-template-columns:3fr 1fr}.panel-heading,h2,h3{break-after:avoid}.table-scroll tr,.kro-shots figure{break-inside:avoid}}
 """
 
 MINIMAL_CSS = """
@@ -247,6 +291,13 @@ def build(run: Path, studio: Path | None) -> str:
     method_blocks = [b for b in get("Метод и ограничения") if b[0] != "img"]
 
     signs = get("Критерии шаблонности")
+    u_tab = next((b for b in get("Уникальность") if b[0] == "table"), None)
+    u_total = ""
+    if u_tab and "Балл" in u_tab[1]:
+        k = u_tab[1].index("Балл")
+        pts = [int(r[k]) for r in u_tab[2] if k < len(r) and r[k].strip().isdigit()]
+        if pts:
+            u_total = f"<p><strong>Итого:</strong> {sum(pts)}/100.</p>"
     unique = get("Уникальность")
     craft = get("Ремесло")
     prov = get("Происхождение и стек (в баллы не входит)", "Происхождение и стек")
@@ -263,17 +314,17 @@ def build(run: Path, studio: Path | None) -> str:
                 + blocks_html(shots))
     fixes_panel = ""
     if top_items:
-        fixes_panel += finding("top-fixes", "Как уйти от шаблона", f"{len(top_items)} главных изменений для владельца сайта", "high",
-                               '<ol class="kro-list">' + "".join(f"<li>{inline(x)}</li>" for x in top_items) + "</ol>", open_=True)
+        fixes_panel += finding("top-fixes", "Как уйти от шаблона", f"{len(top_items)} главных изменений", "owner",
+                               '<ol class="kro-list">' + "".join(f"<li>{inline(_clean(x))}.</li>" for x in top_items) + "</ol>", open_=True)
     if tech_table:
-        fixes_panel += finding("tech-fixes", "Технические рекомендации", f"{len(tech_table[2])} пунктов для агента или разработчика, P1 → P3", "medium",
-                               (f'<p class="kro-note">{inline(tech_note)}</p>' if tech_note else "") + table_html(tech_table[1], tech_table[2]), open_=True)
+        fixes_panel += finding("tech-fixes", "Технические рекомендации", f"{len(tech_table[2])} пунктов по приоритету", "dev",
+                               table_html(tech_table[1], tech_table[2]), open_=True)
 
     panels_spec = [
         ("overview", "Обзор", "Оценка UI на нейрослоп", "Сводные оценки, вердикт и снимки страницы.", overview, 0),
         ("signs", "Признаки", "Критерии шаблонности", "Каждый засчитанный признак и где он найден на странице.", blocks_html(signs), count_rows(signs)),
-        ("unique", "Уникальность", "Уникальность", "Пять критериев по 0–20 баллов.", blocks_html(unique), count_rows(unique)),
-        ("craft", "Ремесло", "Ремесло", "Ошибки исполнения и штрафы. Отброшенные ложные срабатывания указаны отдельно.", blocks_html(craft), count_rows(craft)),
+        ("unique", "Уникальность", "Уникальность", "Пять критериев, каждый от 0 до 20 баллов.", blocks_html(unique) + u_total, count_rows(unique)),
+        ("craft", "Ремесло", "Ремесло", "Ошибки исполнения и штраф за каждую.", blocks_html(craft), count_rows(craft)),
         ("fixes", "Рекомендации", "Что исправить", "Направления, а не готовые решения: их проверяет агент или разработчик, который знает дизайн-систему проекта.", fixes_panel, len(top_items) + (len(tech_table[2]) if tech_table else 0)),
         ("method", "Метод", "Метод и происхождение", "Что запускалось, ограничения и следы стека (в баллы не входят).",
          blocks_html(method_blocks) + "<h3>Происхождение и стек</h3>" + blocks_html(prov), 0),
@@ -284,7 +335,7 @@ def build(run: Path, studio: Path | None) -> str:
                     + (f'<span class="tab-count" aria-hidden="true">{n}</span>' if n else "") + "</button>")
         toggle = '<button type="button" class="expand-all">Свернуть всё</button>' if tid == "fixes" and fixes_panel else ""
         panels.append(f'<section id="panel-{tid}" role="tabpanel" aria-labelledby="tab-{tid}"{" hidden" if i else ""}><div class="panel-heading"><div><h2>{E(ttl)}</h2>'
-                      f'<p class="panel-intro">{E(intro)}</p></div>{toggle}</div><div class="kro-panel-body findings">{body}</div></section>')
+                      f'<p class="panel-intro">{E(intro)}</p></div>{toggle}</div><div class="kro-panel-body{" findings" if tid == "fixes" else ""}">{body}</div></section>')
 
     actions = "".join(f'<button class="jump" data-jump="top-fixes"><strong>{inline(short(x))}</strong><span>{inline(rest(x))}</span></button>' for x in top_items[:3])
     months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
@@ -294,7 +345,7 @@ def build(run: Path, studio: Path | None) -> str:
         date_long = f"{d} {months[mth - 1]} {y}"
     summary = " ".join(r["summary"])
     site_url = r["target"] if r["target"].startswith("http") else ("https://" + r["target"] if re.match(r"^[\w.-]+\.[a-z]{2,}(/|$)", r["target"]) else "")
-    limitations = "Экспертная оценка с доказательствами, а не проверка того, как сделан сайт. Сайт не изменялся, формы не отправлялись."
+    limitations = "Экспертная оценка по внешнему виду, а не проверка того, как сделан сайт."
     values = {
         "PAGE_TITLE": E(f"{r['target']} — оценка UI"), "DESCRIPTION": E(summary[:300]), "SITE_NAME": E(r["target"]),
         "SITE_URL": E(site_url or "#"), "HEADLINE": "Оценка UI на нейрослоп и шаблонность", "SCOPE": "внешний вид: десктоп и мобильный",
@@ -303,7 +354,7 @@ def build(run: Path, studio: Path | None) -> str:
         "PRIORITY_COUNT": f"{min(3, len(top_items))} из {len(top_items)}", "PRIORITIES_HIDDEN": "" if top_items else " hidden",
         "VERDICT_CLASS": "" if top_items else " no-priorities", "LIMITATIONS": E(limitations),
         "TABS": "\n".join(tabs), "PANELS": "\n".join(panels), "DOWNLOAD_NAME": "report.md", "DEMO_NOTICE": "",
-        "AUDIT_CONDUCT": "Снимки и детектор на 1280×800 и 390×844; сначала визуальный разбор, потом машинная проверка.",
+        "AUDIT_CONDUCT": "Сайт не изменялся, формы не отправлялись.",
     }
     if studio:
         values["STYLE"] = (studio / "templates/report.css").read_text() + EXTRA_CSS
@@ -325,20 +376,25 @@ def build(run: Path, studio: Path | None) -> str:
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda mm: values.get(mm[1], ""), MINIMAL_PAGE)
 
 
+def _clean(x):
+    return re.sub(r"\s*\((?:[A-Z]\d{2}|U\d)(?:,\s*(?:[A-Z]\d{2}|U\d))*\)", "", x).strip().rstrip(".")
+
+
 def short(x):
-    x = re.sub(r"\s*\([A-Z]\d{2}(?:,\s*[A-Z]\d{2})*(?:,\s*U\d)?\)\s*\.?$", "", x).strip()
-    return x.split(":")[0] if ":" in x[:60] else (x[:70] + "…" if len(x) > 72 else x)
+    x = _clean(x)
+    return x.split(":")[0].strip() if ":" in x else x
 
 
 def rest(x):
-    ids = re.findall(r"\b([A-Z]\d{2}|U\d)\b", x)
-    return ("Признаки: " + ", ".join(dict.fromkeys(ids))) if ids else ""
+    x = _clean(x)
+    return x.split(":", 1)[1].strip() if ":" in x else ""
 
 
 def finding(fid, title, teaser, prio, body, open_=False):
-    labels = {"high": "Сначала", "medium": "Затем", "low": "Потом"}
+    labels = {"owner": ("direction", "Для владельца сайта"), "dev": ("check", "Для разработчика")}
+    k, lab = labels[prio]
     return (f'<details class="finding" id="{fid}"{" open" if open_ else ""}><summary><div><div class="summary-top"><span class="summary-title">{E(title)}</span>'
-            f'<span class="badge badge-{prio}">{labels[prio]}</span></div><p class="summary-teaser">{E(teaser)}</p></div>'
+            f'<span class="badge badge-{k}">{lab}</span></div><p class="summary-teaser">{E(teaser)}</p></div>'
             f'<span class="toggle-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path class="vertical-stroke" d="M12 5v14"/></svg></span></summary>'
             f'<div class="finding-body"><section class="part">{body}</section></div></details>')
 
