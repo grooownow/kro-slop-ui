@@ -56,6 +56,12 @@ Read `summary.json`: detector slop patterns with points and waves, quality findi
 
 **6. Write `<run>/report.md`** using the template below, then reply in chat (format below).
 
+   Then render it for reading and sharing:
+   ```bash
+   python3 <skill-dir>/scripts/render_html.py <run> [--pdf]
+   ```
+   Writes `report.html` (tabs: overview with scores and screenshots, signs, uniqueness, craft, recommendations, method) and, with `--pdf`, `report.pdf` via headless Chrome. If a Website Audit Studio kit is present (`$WEBSITE_AUDIT_STUDIO_DIR`), its design and agency footer are reused; otherwise a built-in template. Mention both paths in the chat reply. Keep report.md in the fixed template shape — the renderer parses its headings and tables.
+
 **7. Housekeeping.**
 ```bash
 python3 <skill-dir>/scripts/history.py clean

@@ -24,7 +24,7 @@ The report ends with **technical recommendations**: a prioritized list of what t
 1. **Collect.** Screenshots at desktop and phone width, an automated anti-pattern detector, and a fingerprint of the served HTML (stack, fonts, copy flags).
 2. **Look first.** The agent reviews the screenshots against a catalog of about 50 tells *before* reading detector output, so the machine does not anchor the judgment. In calibration runs the detector found only about a third of the tells; repeated card grids, duplicated sections, numbered steps or text over photos are only visible to the eye.
 3. **Score.** Each element counts once; weights reflect how specific a tell is to AI defaults, not how ugly it is. Nothing is called slop on a single tell — only accumulation matters.
-4. **Report.** A Markdown report in the user's language.
+4. **Report.** A Markdown report in the user's language, rendered to an interactive HTML page (tabs: overview with scores and screenshots, signs, uniqueness, craft, recommendations, method) and optionally a PDF via headless Chrome: `python3 skills/kro-slop-ui/scripts/render_html.py <run dir> --pdf`.
 
 The catalog covers landing pages and, separately, app and dashboard UI. It tracks style "waves": the indigo/purple-gradient default, dark neon, the newer "editorial" wave (cream background, italic serif display) that models drift to when told not to use Inter, and Codex-style grid backgrounds.
 
