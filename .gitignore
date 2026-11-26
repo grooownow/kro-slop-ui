@@ -2,3 +2,4 @@ skills/kro-slop-ui/history/
 __pycache__/
 *.pyc
 .DS_Store
+skills/kro-slop-ui/references/calibration.local.md

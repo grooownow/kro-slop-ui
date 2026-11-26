@@ -68,7 +68,7 @@ Read `summary.json`: detector slop patterns with points and waves, quality findi
 ```bash
 python3 <skill-dir>/scripts/history.py clean
 ```
-Keeps the newest 30 runs and nothing older than 90 days. If a run taught something about calibration, add one line to the Calibration log in scoring.md.
+Keeps the newest 30 runs and nothing older than 90 days. If a run taught something about calibration, add one line to `references/calibration.local.md` (gitignored, private: site names and scores stay there). Move a lesson into «Calibration lessons» in scoring.md only in general form, without the site.
 
 ## Report template (`report.md`)
 
